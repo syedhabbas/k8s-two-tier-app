@@ -1,0 +1,21 @@
+# In this file we will create Pod, consistes of container running image which is
+# downloaded by hub.docker.com 
+# Image name is:  syedhabbas/tier2:latest
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: two-tier-app-pod
+  namespace:  two-tier-app-namespace
+
+spec:
+  containers:
+  - name: two-tier-app-pod-container
+    image:  syedhabbas/tier2:latest
+    env:
+      - name: MONGO_URI
+        value:  "mongodb://mongo:27017/mydb"
+    ports:
+    - containerPort:  3000
+    imagePullPolicy:  Always 

@@ -1,0 +1,23 @@
+# Service file
+# Types of services
+# Nodeport, Cluster IP, Load Balncer
+
+
+kind: Service
+apiVersion: v1
+
+metadata:
+  name: two-tier-app-service
+
+spec:
+  selector:
+    app:  two-tier-app
+  ports:
+    - protocol: TCP
+      targetPort: 3000 # Pod port
+      port: 80 # Node port
+      nodePort: 30007 # external users will access application 
+  type: NodePort
+
+
+

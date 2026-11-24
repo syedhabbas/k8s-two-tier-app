@@ -1,0 +1,11 @@
+# In this file we will create namespace for two-tier-app-namespace
+#
+
+kind: Namespace
+apiVersion: v1
+
+metadata:
+  name: two-tier-app-namespace
+  labels:
+    environment:  two-tire-app-production
+
