@@ -1,0 +1,330 @@
+
+###################################
+# Author - Syed Haider Abbas
+# Date - December 01, 2026
+# Version - 1.0.0
+###################################
+
+Steps to Install K8s with kubeadm...!
+
+Step # 1
+  spin EC2 master node ===> k8s-master 
+
+Step # 2
+  Install and configure prerequisites...!
+  Network Configuration, Enable IPv4 packet forwarding
+
+  # sudo swapoff -a 
+
+cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+
+sudo modprobe overlay
+sudo modprobe br_netfilter
+
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+
+Apply sysctl params without reboot
+  # sudo sysctl --system
+
+Verify that net.ipv4.ip_forward is set to 1 with:
+  sysctl net.ipv4.ip_forward
+
+Step # 3
+  Install a Container Runtime
+  # wget https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-2.4.3-linux-amd64.tar.gz
+  # sudo tar Cxzvf /usr/local containerd-2.4.3-linux-amd64.tar.gz
+
+Step # 4
+  Install runc 
+  # cd ~
+  # wget https://github.com/opencontainers/runc/releases/download/v1.6.0/runc.amd64
+  # sudo install -m 755 runc.amd64 /usr/local/sbin/runc 
+  # runc --version
+
+Step # 5
+  Start containerd via systemd
+  visit this site for help => https://oneuptime.com/blog/post/2026-01-07-ubuntu-containerd-without-docker/view
+
+  # sudo wget https://raw.githubusercontent.com/containerd/containerd/main/containerd.service -O /etc/systemd/system/containerd.service
+
+  Reload systemd to recognize the new service
+  # sudo systemctl daemon-reload
+
+  Enable and start containerd
+  # sudo systemctl enable --now containerd
+
+  Check containerd is running and accessible
+  # sudo systemctl status containerd
+
+  Verify containerd version
+  # containerd --version
+
+  Test containerd socket connectivity
+  # sudo ctr version
+
+Step # 6
+  Configure containerd
+
+  Containerd uses a TOML configuration file that controls its behavior. Let us create and customize this configuration.
+
+  Generate Default Configuration
+
+  Create the containerd configuration directory
+  # sudo mkdir -p /etc/containerd
+
+  Generate the default configuration file, This creates a complete config with all available options
+  # sudo containerd config default | sudo tee /etc/containerd/config.toml
+
+Step # 7
+  Once we created config.toml file, we need to update it with containerd version 
+
+  # containerd --version | In my case it is v2
+
+  Update SystemdCgroup = true under heading mentioned below 
+
+  [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc]
+  ...
+  [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]
+    SystemdCgroup = true
+
+  Restart containerd to apply configuration changes
+    # sudo systemctl restart containerd
+
+  Verify containerd is running with new configuration
+    # sudo systemctl status containerd
+
+  Check containerd logs for any configuration errors
+    # sudo journalctl -u containerd -n 50 --no-pager
+
+Step # 8 
+  Installing kubeadm, kubelet and kubectl
+
+  These instructions are for Kubernetes v1.37
+  # sudo apt update
+  # sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+
+  Download the public signing key for the Kubernetes package repositories
+  # sudo mkdir -p -m 755 /etc/apt/keyrings
+  # curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+  Add the appropriate Kubernetes apt repository.
+  # echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+  # sudo apt update
+  # sudo apt install -y kubelet kubeadm kubectl
+  # sudo apt-mark hold kubelet kubeadm kubectl
+
+  Optional, Enable the kubelet service before running kubeadm...!
+  # sudo systemctl enable --now kubelet
+
+Step # 9
+  Create cluster with kubeadm
+
+  # sudo kubeadm init
+
+I am using Weave Net, apply following command on k8s-master node with k8s version 
+
+  # kubectl apply -f https://reweave.azurewebsites.net/k8s/v1.37/net.yaml
+
+Very Important ==> Next we will use CALICO, k8s Networking
+
+Once we Install k8s networking, following status will become Ready
+
+# kubectl get nodes
+NAME             STATUS   ROLES           AGE   VERSION
+ip-172-31-31-0   Ready    control-plane   83m   v1.37.3
+
+Following status will be Running, 
+
+# kubectl get pods --all-namespaces
+NAMESPACE     NAME                                     READY   STATUS    RESTARTS        AGE
+kube-system   coredns-559f6c778d-rw4r5                 1/1     Running   0               86m
+kube-system   coredns-559f6c778d-sqmq7                 1/1     Running   0               86m
+
+================================================================================
+
+Output of the command kubeadm init 
+
+  To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+I am using Weave Net, apply following command on k8s-master node with k8s version 
+
+# kubectl apply -f https://reweave.azurewebsites.net/k8s/v1.37/net.yaml
+
+Then you can join any number of worker nodes by running the following on each worker node as root:
+
+sudo kubeadm join 172.31.31.0:6443 --token wzfzxe.d6nqz5vmzrlwygvm \
+	--discovery-token-ca-cert-hash sha256:cde33165ef3dc2ed2ff7e619e8d9a14567e4d99c2e01639f8bc97449e694b3c2 --v=5
+
+================================================================================
+
+Step # 9 
+  spin EC2 worker node ===> k8s-worker 
+
+Step # 10
+  # sudo swapoff -a 
+
+Step # 11
+cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+
+sudo modprobe overlay
+sudo modprobe br_netfilter
+
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+
+Apply sysctl params without reboot
+  # sudo sysctl --system
+
+Verify that net.ipv4.ip_forward is set to 1 with:
+  sysctl net.ipv4.ip_forward
+
+Step # 12
+  Install a Container Runtime
+  # wget https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-2.4.3-linux-amd64.tar.gz
+  # sudo tar Cxzvf /usr/local containerd-2.4.3-linux-amd64.tar.gz
+
+  Install runc 
+  # cd ~
+  # wget https://github.com/opencontainers/runc/releases/download/v1.6.0/runc.amd64
+  # sudo install -m 755 runc.amd64 /usr/local/sbin/runc 
+  # runc --version
+
+Step # 13
+  Start containerd via systemd
+  # sudo wget https://raw.githubusercontent.com/containerd/containerd/main/containerd.service -O /etc/systemd/system/containerd.service
+
+Reload systemd to recognize the new service
+  # sudo systemctl daemon-reload
+
+  Enable and start containerd
+  # sudo systemctl enable --now containerd
+
+  Check containerd is running and accessible
+  # sudo systemctl status containerd
+
+  Verify containerd version
+  # containerd --version
+
+  Test containerd socket connectivity
+  # sudo ctr version
+
+Step # 14
+
+  Configure containerd
+
+  Containerd uses a TOML configuration file that controls its behavior. Let us create and customize this configuration.
+
+  Generate Default Configuration
+
+  Create the containerd configuration directory
+  # sudo mkdir -p /etc/containerd
+
+  Generate the default configuration file, This creates a complete config with all available options
+  # sudo containerd config default | sudo tee /etc/containerd/config.toml
+
+Step # 15
+
+  Once we created config.toml file, we need to update it with containerd version 
+
+  # containerd --version | In my case it is v2
+
+  Update SystemdCgroup = true under heading mentioned below 
+
+  [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc]
+  ...
+  [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]
+    SystemdCgroup = true
+
+  Restart containerd to apply configuration changes
+    # sudo systemctl restart containerd
+
+  Verify containerd is running with new configuration
+    # sudo systemctl status containerd
+
+  Check containerd logs for any configuration errors
+    # sudo journalctl -u containerd -n 50 --no-pager
+
+Step # 16
+  # sudo apt update
+  # sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+
+  Download the public signing key for the Kubernetes package repositories
+  # sudo mkdir -p -m 755 /etc/apt/keyrings
+  # curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+  Add the appropriate Kubernetes apt repository.
+  # echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+  # sudo apt update
+  # sudo apt install -y kubelet kubeadm
+  # sudo apt-mark hold kubelet kubeadm
+
+Optional, Enable the kubelet service before running kubeadm...!
+  # sudo systemctl enable --now kubelet
+
+Step # 17
+
+  sudo kubeadm join 172.31.31.0:6443 --token wzfzxe.d6nqz5vmzrlwygvm \
+	--discovery-token-ca-cert-hash sha256:cde33165ef3dc2ed2ff7e619e8d9a14567e4d99c2e01639f8bc97449e694b3c2 --v=5
+
+
+=== Troubleshooting ===
+
+If you previously ran kubeadm init or kubeadm join on this machine, reset the configuration before trying again:
+# sudo kubeadm reset
+
+If port 10250 is still occupied after resetting and stopping kubelet, find out what is holding it:
+# sudo ss -lntp | grep 10250
+
+=== Health Check ===
+
+To verify your kubeadm cluster is healthy with one control-plane (master) and one worker node, 
+run the following commands on your control-plane node.
+
+Check Node Registration and Status, Verify both nodes appear and show a Ready status.
+# kubectl get nodes -o wide
+
+  Expected Results...
+    You should see two rows—one with the control-plane role and one worker node (usually showing <none> for role)—both listed as Ready.
+
+Verify System and Control-Plane Pods, Check that all core Kubernetes components and CNI networking pods are running
+# kubectl get pods -n kube-system
+
+  Expected Result...
+    Every pod (coredns, etcd, kube-apiserver, kube-controller-manager, kube-proxy, kube-scheduler, and your CNI pods) should show Running 
+    with all containers ready (e.g., 1/1). Note that CoreDNS will stay Pending until a CNI network add-on is installed.
+
+
+Check Cluster Endpoints and API Health, Confirm the API server is reachable and internal health checks pass.
+# kubectl cluster-info
+# kubectl get --raw='/readyz?verbose'
+
+  Expected Result...
+    cluster-info prints the URLs for the Kubernetes control plane and CoreDNS. 
+    The /readyz endpoint should end with readyz check passed.
