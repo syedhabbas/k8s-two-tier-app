@@ -18,6 +18,25 @@ working properly.
 # kubectl delete pods two-tier-app-deployment-85c6cdc848-6ss8n --namespace two-tier-app-namespace
 # kubectl scale deployment two-tier-app-deployment --namespace two-tier-app-namespace --replicas=10 
 
+# kubectl apply -f two-tier-app-service.yml
+# kubectl get service --namespace two-tier-app-namespace
+# kubectl get service --namespace two-tier-app-namespace
+
+Important, below we can see service type is NodePort 
+
+NAME                        TYPE            CLUSTER-IP          EXTERNAL-IP         PORT(S)               AGE
+two-tier-app-service   NodePort      10.104.172.252         <none>        80:30007/TCP          42s
+
+Types of service
+    -   Node port
+    -   Cluster IP 
+    -   Load Balancer 
+
+        targetPort: 3000 # Pod port
+        port: 80 # Node port
+        nodePort: 30007 # external users will access application.
+
+
 Next we will add MongoDB as backend database.
 
 
