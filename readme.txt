@@ -20,9 +20,10 @@ working properly.
 
 # kubectl apply -f two-tier-app-service.yml
 # kubectl get service --namespace two-tier-app-namespace
-# kubectl get service --namespace two-tier-app-namespace
 
 Important, below we can see service type is NodePort 
+
+# kubectl get service --namespace two-tier-app-namespace
 
 NAME                        TYPE            CLUSTER-IP          EXTERNAL-IP         PORT(S)               AGE
 two-tier-app-service   NodePort      10.104.172.252         <none>        80:30007/TCP          42s
