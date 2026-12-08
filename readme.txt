@@ -30,6 +30,8 @@ two-tier-app-service   NodePort      10.104.172.252         <none>        80:300
 To access NodeJS application
 http://k8s-worker-external-ip-address:30007 
 
+We need to open inbound traffic for Port # 30007 in our security group on EC2 
+
 Types of service
     -   Node port
     -   Cluster IP 
