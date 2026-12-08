@@ -1,8 +1,8 @@
 
 ###################################
-# Author - Syed Haider Abbas
-# Date - December 01, 2026
-# Version - 1.0.0
+#   Author: Syed Haider Abbas
+#   Version:  1.0.1
+#   Updated:  December 01, 2026
 ###################################
 
 Steps to Install K8s with kubeadm...!
