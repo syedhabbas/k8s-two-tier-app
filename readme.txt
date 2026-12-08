@@ -27,6 +27,9 @@ Important, below we can see service type is NodePort
 NAME                        TYPE            CLUSTER-IP          EXTERNAL-IP         PORT(S)               AGE
 two-tier-app-service   NodePort      10.104.172.252         <none>        80:30007/TCP          42s
 
+To access NodeJS application
+http://k8s-worker-external-ip-address:30007 
+
 Types of service
     -   Node port
     -   Cluster IP 
