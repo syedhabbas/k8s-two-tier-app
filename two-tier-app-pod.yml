@@ -1,4 +1,4 @@
-# In this file we will create Pod, consistes of container running image which is
+# In this file we will create Pod, consists of container running image which is
 # downloaded by hub.docker.com 
 # Image name is:  syedhabbas/tier2:latest
 
