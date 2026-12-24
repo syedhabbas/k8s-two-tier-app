@@ -14,20 +14,25 @@ working properly.
 
 # kubectl get nodes 
 # kubectl get pods
-# kubectl get pods --namespace two-tier-app-namespace
-# kubectl get pods -o wide --namespace two-tier-app-namespace
-# kubectl delete pods two-tier-app-deployment-85c6cdc848-6ss8n --namespace two-tier-app-namespace
-# kubectl scale deployment two-tier-app-deployment --namespace two-tier-app-namespace --replicas=10 
+# kubectl get pods --namespace kanosh
+# kubectl get pods -o wide --namespace kanosh
+# kubectl delete pods kanosh-deployment-7d4cbc7d47-bztsw --namespace kanosh
+# kubectl scale deployment/kanosh-deployment --namespace kanosh --replicas=5
+# kubectl scale deployment/kanosh-deployment --namespace kanosh --replicas=3
 
-# kubectl apply -f two-tier-app-service.yml
-# kubectl get service --namespace two-tier-app-namespace
+# kubectl apply -f 2TierAppService.yml
+# kubectl get service --namespace kanosh
+
+# kubectl get service
+NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   41h
+
 
 Important, below we can see service type is NodePort 
 
-# kubectl get service --namespace two-tier-app-namespace
-
-NAME                        TYPE            CLUSTER-IP          EXTERNAL-IP         PORT(S)               AGE
-two-tier-app-service   NodePort      10.104.172.252         <none>        80:30007/TCP          42s
+# kubectl get service --namespace kanosh
+NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kanosh-service   NodePort   10.108.164.80   <none>        80:30007/TCP   14h
 
 To access NodeJS application
 http://k8s-worker-external-ip-address:30007 
