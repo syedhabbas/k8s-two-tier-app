@@ -36,11 +36,14 @@ kanosh-service   NodePort   10.108.164.80   <none>        80:30007/TCP   14h
 Update Image for nginx 
 # kubectl set image deployment/nginx-deployment --namespace kanosh nginx=nginx:1.9.1
 
-Important --> Rolling Update
+Important --> Rolling Update.
+
 When we Update nginx image and if there is an error, some of the containers will keep working is 
 quintessential for rolling update.
 
-
+Deployment --> it allows us to scale up and scale down pods.
+ReplicaSet --> it don't allow us to scale up or scale down pods.
+DeamonSet --> It will make sure every node will get at least one pod. 
 
 To access NodeJS application
 http://k8s-worker-external-ip-address:30007 
