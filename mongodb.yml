@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 38c817440c2bdb2c2388c50ce1e82f8f3e9f0773
 # Project Name - k8s-two-tier-app, with NodeJS and MongoDB
 # Author - Syed Haider Abbas.
 # Created - December 23, 2026
@@ -5,7 +10,11 @@
 # MongoDB is hosted externally on cloud, we don't need
 # MongoDB Deployment or PersistentVolume inside k8s-cluster.
 # We need Secret to securely store connection string.
+<<<<<<< HEAD
 # This project is working perfectly, on k8s-master and k8s-worker node 
+=======
+# This project is working perfectly, on k8s-master and k8s-worker node
+>>>>>>> 38c817440c2bdb2c2388c50ce1e82f8f3e9f0773
 # k8s installed on EC2 with kubeadm...!
 
 
@@ -77,5 +86,8 @@ spec:
       targetPort: 3000
       nodePort: 30007
   type: NodePort
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 38c817440c2bdb2c2388c50ce1e82f8f3e9f0773

@@ -1,0 +1,15 @@
+
+we will insert following data inside mongodb., on the cloud.
+
+
+([
+    {
+        'name' : 'Hassan',
+    },
+    {
+        'name' : 'Zulfi',
+    },
+    {
+        'name' : 'Imran',
+    }
+])
