@@ -1,0 +1,23 @@
+# Project Name - 2TierApp with NodeJS and MongoDB
+# Author - Syed Haider Abbas.
+# Created - December 23, 2026
+# https://github.com/syedhabbas/k8s-two-tier-app
+
+kind: Service
+apiVersion: v1
+
+metadata:
+  name: kanosh-service
+  namespace:  kanosh
+
+spec:
+  selector:
+    app:  two-tier-app
+  ports:
+    - protocol: TCP
+      targetPort: 3000
+      port: 80
+      nodePort: 30007
+  type: NodePort
+
+
