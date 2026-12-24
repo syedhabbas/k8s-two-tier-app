@@ -1,0 +1,23 @@
+# In this file we will define Pod.
+#
+
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: kanosh-pod
+  namespace:  kanosh
+
+spec:
+  containers: 
+  - name: kanosh-container
+    image:  syedhabbas/tier2:latest
+    env:  
+      - name: MONGO_URI
+        value:  "mongodb://mongo:27017/mydb"
+    ports:
+      - containerPort:  3000
+    imagePullPolicy:  Always
+
+
