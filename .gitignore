@@ -4,3 +4,6 @@
 
 # Exception: Do NOT ignore the .gitignore file itself so your team gets these rules
 !/.gitignore
+
+# Ignore the following file, we are working on hiding username / password in k8s yml file.
+secret.yml
