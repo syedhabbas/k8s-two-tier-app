@@ -7,7 +7,12 @@
 
 In this project we will create a tier 2 application in NodeJS and MongoDB
 Will create kubeadm cluster on k8s-master and k8s-worker nodes on EC2 AWS
-Then deploy our application
+Then deploy our application.
+
+Following git repositories are used in this project...!
+https://github.com/syedhabbas/k8s-two-tier-app
+https://github.com/syedhabbas/tier2
+
 
 We created Namespace, Pod, Deployment and Service yml files and these are
 working properly.
@@ -41,9 +46,11 @@ Important --> Rolling Update.
 When we Update nginx image and if there is an error, some of the containers will keep working is 
 quintessential for rolling update.
 
-Deployment --> it allows us to scale up and scale down pods.
+Deployment --> it allows us to scale up and scale down pods., easy to use.
 ReplicaSet --> it don't allow us to scale up or scale down pods.
-DeamonSet --> It will make sure every node will get at least one pod. 
+DaemonSet --> It will make sure every worker node will get at least one pod. 
+StatefulSet --> keep a state 
+
 
 To access NodeJS application
 http://k8s-worker-external-ip-address:30007 

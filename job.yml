@@ -1,0 +1,30 @@
+# Project Name - Job in K8s
+# Author - Syed Haider Abbas.
+# Created - December 24, 2026
+# Updated - December 24, 2026
+# Version - 1.0.2
+
+kind: Job
+apiVersion: batch/v1
+
+metadata:
+ name: myjob
+ namespace: kanosh
+
+spec:
+ completions: 1
+ parallelism: 1
+ template:
+  metadata:
+   name: demo-job-pod
+   labels:
+    app: batch-task
+  spec:
+   containers:
+    - name: batch-container
+      image: busybox:latest
+      command: ["sh", "-c", "echo Hello Dosto...! && sleep 20"]
+    restartPolicy: Never
+
+
+    
