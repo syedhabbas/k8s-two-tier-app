@@ -21,7 +21,6 @@ working properly.
 # kubectl scale deployment/kanosh-deployment --namespace kanosh --replicas=3
 
 # kubectl apply -f 2TierAppService.yml
-# kubectl get service --namespace kanosh
 
 # kubectl get service
 NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
@@ -33,6 +32,15 @@ Important, below we can see service type is NodePort
 # kubectl get service --namespace kanosh
 NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
 kanosh-service   NodePort   10.108.164.80   <none>        80:30007/TCP   14h
+
+Update Image for nginx 
+# kubectl set image deployment/nginx-deployment --namespace kanosh nginx=nginx:1.9.1
+
+Important --> Rolling Update
+When we Update nginx image and if there is an error, some of the containers will keep working is 
+quintessential for rolling update.
+
+
 
 To access NodeJS application
 http://k8s-worker-external-ip-address:30007 
