@@ -1,0 +1,81 @@
+# Project Name - k8s-two-tier-app, with NodeJS and MongoDB
+# Author - Syed Haider Abbas.
+# Created - December 23, 2026
+# https://github.com/syedhabbas/k8s-two-tier-app
+# MongoDB is hosted externally on cloud, we don't need
+# MongoDB Deployment or PersistentVolume inside k8s-cluster.
+# We need Secret to securely store connection string.
+# This project is working perfectly, on k8s-master and k8s-worker node 
+# k8s installed on EC2 with kubeadm...!
+
+
+# step 1, Secret, to store MongoDB Atlas Connection String.
+
+apiVersion: v1
+kind: Secret
+
+metadata:
+  name: mongo-cloud
+  namespace:  kanosh
+type: Opaque
+stringData:
+  MONGO_URI: "mongodb+srv://username:password@cluster0.ocvwaar.mongodb.net/mydb?retryWrites=true&w=majority"
+
+---
+
+# step 2, Deployment for NodeJS App
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kanosh-deployment
+  namespace:  kanosh
+  labels:
+    app:  two-tier-app
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app:  two-tier-app
+  template:
+    metadata:
+      labels:
+        app:  two-tier-app
+    spec:
+      containers:
+        - name: kanosh-container
+          image:  syedhabbas/tier2:latest
+          ports:
+            - containerPort:  3000
+          imagePullPolicy:  Always
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-cloud
+                  key:  MONGO_URI
+
+---
+
+# step 3, Service to expose NodeJS App on EC2 instance.
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: kanosh-service
+  namespace:  kanosh
+
+spec:
+  selector:
+    app:  two-tier-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+      nodePort: 30007
+  type: NodePort
+
+
