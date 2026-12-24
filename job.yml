@@ -24,7 +24,7 @@ spec:
     - name: batch-container
       image: busybox:latest
       command: ["sh", "-c", "echo Hello Dosto...! && sleep 20"]
-    restartPolicy: Never
+  restartPolicy: Never
 
 
     
