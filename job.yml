@@ -4,8 +4,8 @@
 # Updated - December 24, 2026
 # Version - 1.0.2
 
-kind: Job
 apiVersion: batch/v1
+kind: Job
 
 metadata:
  name: myjob
@@ -20,7 +20,7 @@ spec:
    labels:
     app: batch-task
   spec:
-   containers:
+  containers:
     - name: batch-container
       image: busybox:latest
       command: ["sh", "-c", "echo Hello Dosto...! && sleep 20"]
