@@ -12,7 +12,7 @@ metadata:
   name: local-storage
   namespace:  kanosh
 
-provisioner: kubernetes.io/hostname=ip-172-31-28-183
+provisioner: kubernetes.io/worker 
 volumeBindingMode: WaitForFirstConsumer
 reclaimPolicy: Retain
 
@@ -38,10 +38,10 @@ spec:
     required:
       nodeSelectorTerms:
         - matchExpressions:
-            - key: kubernetes.io/hostname=ip-172-31-28-183
+            - key: kubernetes.io/worker
               operator: In
               values:
-                - k8s-worker
+                - worker 
   
 --- 
 
