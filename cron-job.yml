@@ -36,12 +36,13 @@ spec:
               cp -r /demo-data /backup &&
               echo "Backup is completed Successfully...!"
         
-          volumeMounts:
-            - name: data-volume 
-              mountPath:  /demo-data
-            - name: backup-volume 
-              mountPath:  /backup
-          restartPolicy: onFailure
+            volumeMounts:
+              - name: data-volume 
+                mountPath:  /demo-data
+              - name: backup-volume 
+                mountPath:  /backup
+        
+        restartPolicy: onFailure
         volumes:
           - name: data-volume
             hostPath:
