@@ -25,7 +25,7 @@ spec:
         spec:
           containers:
           - name: backup-container
-            image:  busybox:latest 
+            image:  busybox
             command:
             - sh 
             - c 
