@@ -10,7 +10,7 @@ apiVersion: batch/v1
 
 metadata:
   name: cron-job 
-  namespace:  knosh
+  namespace:  kanosh
 
 spec:
   schedule: "* * * * *"
