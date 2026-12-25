@@ -40,7 +40,7 @@ spec:
                 mountPath:  /demo-data
               - name: backup-volume 
                 mountPath:  /backup
-            restartPolicy: onFailure
+          restartPolicy: onFailure
           volumes:
           - name: data-volume
             hostPath:
