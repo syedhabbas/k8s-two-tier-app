@@ -4,6 +4,7 @@
 # Version - 1.0.1
 
 # Project Name - Cron job in k8s - This job will run as per cron schedule.
+# In this project we are unable to create dir /backup, need to work on it.
 
 kind: CronJob
 apiVersion: batch/v1
