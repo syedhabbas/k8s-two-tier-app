@@ -54,10 +54,10 @@ We update /etc/hosts file for hostname
 # sudo hostnamectl set-hostname your-new-hostname
 
 # Once PV, PVC is working - test with Following commands 
-# kubectl exec storage-test-pod -- sh -c 'echo "persisted on worker" > /usr/share/nginx/html/index.html'
-# kubectl delete pod storage-test-pod
-# kubectl apply -f local-storage.yaml
-# kubectl exec storage-test-pod -- cat /usr/share/nginx/html/index.html
+# kubectl exec pods/storage-test-pod --namespace kanosh -- sh -c 'echo "persisted on worker" > /usr/share/nginx/html/index.html'
+# kubectl delete pod storage-test-pod --namespace kanosh
+# kubectl apply -f persistentVolume.yml
+# kubectl exec -it pods/storage-test-pod --namespace kanosh -- cat /usr/share/nginx/html/index.html
 
 check logs after joining master node 
 # sudo journalctl -u kubelet -n 50 --no-pager
@@ -126,6 +126,16 @@ MONGO_URI: "mongodb+srv://username:password@cluster0.ocvwaar.mongodb.net/mydb?re
 
 ===========================================================================
 
+1. Configure kubeadm with the AWS cloud provider flag so the kubelet registers with the exact AWS node name. 
+    Add --cloud-provider=external to /etc/default/kubelet on both master and worker node. 
+    KUBELET_EXTRA_ARGS="--cloud-provider=external"
+
+2.  Restart the kubelet and re-join or re-initialize the node
+
+    # sudo systemctl daemon-reload
+    # sudo systemctl restart kubelet
+
+===========================================================================
 ===== Still working on =====
 Next we are working on username/password security., how to hide it in yml file.
 Will continue from persistent volumes PV and persistent volumes claim PVC 
