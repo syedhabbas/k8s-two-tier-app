@@ -42,16 +42,16 @@ spec:
               - name: backup-volume 
                 mountPath:  /backup
         
-        restartPolicy: onFailure
-        volumes:
-          - name: data-volume
-            hostPath:
-              path: /demo-data
-              type: DirectoryOrCreate
-          - name: backup-volume
-            hostPath:
-              path: /backup
-              type: DirectoryOrCreate 
+      restartPolicy: onFailure
+      volumes:
+        - name: data-volume
+          hostPath:
+            path: /demo-data
+            type: DirectoryOrCreate
+        - name: backup-volume
+          hostPath:
+            path: /backup
+            type: DirectoryOrCreate 
 
 
 
