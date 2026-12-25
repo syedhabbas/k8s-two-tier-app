@@ -36,7 +36,8 @@ spec:
                 uname -a; 
                 echo Hello from the Kubernetes cluster;
                 date;
-                mkdir -p /backup;
+                sudo mkdir -p /backup;
+                echo Directory created Successfully...!
               volumeMounts:
                 - name: data-volume 
                   mountPath:  /demo-data
