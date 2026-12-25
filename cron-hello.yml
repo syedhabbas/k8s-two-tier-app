@@ -37,7 +37,7 @@ spec:
                 date;
                 whoami;
                 mkdir -p /backup &&
-                mkdir -p /demo-data
+                mkdir -p /demo-data && 
                 echo Job completed Successfully...!;
               volumeMounts:
                 - name: data-volume 
