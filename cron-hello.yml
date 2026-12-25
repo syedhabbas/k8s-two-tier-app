@@ -1,0 +1,36 @@
+# Author - Syed Haider Abbas
+# Created - December 24, 2026
+# Updated - December 24, 2026
+# Version - 1.0.1
+
+# Project Name - Cron job in k8s - Hello
+
+kind: CronJob
+apiVersion: batch/v1
+
+metadata:
+  name: cron-hello 
+  namespace:  kanosh 
+
+spec:
+  schedule: "* * * * *"
+  jobTemplate:  
+    spec:
+      template:
+        metadata:
+          name: minute-hello 
+          labels:
+            app:  minute-hello
+
+        spec:
+          containers:
+            - name: container-hello 
+              image:  busybox
+              imagePullPolicy: IfNotPresent
+              command:
+              - /bin/bash 
+              - -c 
+              - date; echo Hello from the Kubernetes cluster
+          restartPolicy: OnFailure 
+          
+
