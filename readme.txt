@@ -45,6 +45,9 @@ kanosh-service   NodePort   10.108.164.80   <none>        80:30007/TCP   14h
 Update Image for nginx 
 # kubectl set image deployment/nginx-deployment --namespace kanosh nginx=nginx:1.9.1
 
+Checking the label fo k8s-master and k8s-worker nodes
+# kubectl get nodes --show-labels
+
 Important --> Rolling Update.
 
 When we Update nginx image and if there is an error, some of the containers will keep working is 
@@ -84,10 +87,6 @@ We also mentioned mongodb URI, with cluster path as mentioned below in mongodb.y
 MONGO_URI: "mongodb+srv://username:password@cluster0.ocvwaar.mongodb.net/mydb?retryWrites=true&w=majority"
 
 
-
-
 ===== Still working on =====
 Next we are working on username/password security., how to hide it in yml file.
 Will continue from persistent volumes PV and persistent volumes claim PVC 
-
-

@@ -1,0 +1,80 @@
+# Project Name - Persistent Volume (PV) in k8s 
+# Author - Syed Haider Abbas.
+# Created - December 25, 2026
+# Updated - December 25, 2026
+# Version - 1.0.1
+# https://github.com/syedhabbas/k8s-two-tier-app
+
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+
+metadata:
+  name: local-storage
+  namespace:  kanosh
+
+provisioner: kubernetes.io/hostname=ip-172-31-28-183
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Retain
+
+--- 
+
+kind: PersistentVolume
+apiVersion: v1 
+metadata:
+  name: app-local-pv 
+  namespace:  kanosh
+
+spec:
+  capacity: 
+    storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:  
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: local-storage
+  local:
+    path: /mnt/data/app-storage
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname=ip-172-31-28-183
+              operator: In
+              values:
+                - k8s-worker
+  
+--- 
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-local-pvc
+  namespace:  kanosh
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-storage
+  resources:
+    requests:
+      storage: 5Gi
+
+--- 
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storage-test-pod
+  namespace:  kanosh 
+spec:
+  containers:
+    - name: nginx
+      image: nginx:stable
+      volumeMounts:
+        - name: app-data
+          mountPath: /usr/share/nginx/html
+  volumes:
+    - name: app-data
+      persistentVolumeClaim:
+        claimName: app-local-pvc
+
+
