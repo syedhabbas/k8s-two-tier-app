@@ -32,7 +32,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   storageClassName: local-storage
-  local:
+  hostPath:
     path: /mnt/data/app-storage
   nodeAffinity:
     required:

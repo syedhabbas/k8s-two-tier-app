@@ -53,6 +53,12 @@ We update /etc/hosts file for hostname
 # ip-172-31-28-183  worker 
 # sudo hostnamectl set-hostname your-new-hostname
 
+# Once PV, PVC is working - test with Following commands 
+# kubectl exec storage-test-pod -- sh -c 'echo "persisted on worker" > /usr/share/nginx/html/index.html'
+# kubectl delete pod storage-test-pod
+# kubectl apply -f local-storage.yaml
+# kubectl exec storage-test-pod -- cat /usr/share/nginx/html/index.html
+
 
 Important --> Rolling Update.
 
