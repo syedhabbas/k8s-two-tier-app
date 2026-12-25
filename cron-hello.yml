@@ -30,8 +30,7 @@ spec:
               command:
               - /bin/sh 
               - -c 
-              - date; echo Hello from the Kubernetes cluster;
-              - date;
+              - date; date; uname -a; echo Hello from the Kubernetes cluster;
               volumeMounts:
                 - name: data-volume 
                   mountPath:  /demo-data
