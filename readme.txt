@@ -83,5 +83,11 @@ We had to recreate NodeJS image with platform specific command, In NodeJS we had
 We also mentioned mongodb URI, with cluster path as mentioned below in mongodb.yml file.
 MONGO_URI: "mongodb+srv://username:password@cluster0.ocvwaar.mongodb.net/mydb?retryWrites=true&w=majority"
 
+
+
+
+===== Still working on =====
 Next we are working on username/password security., how to hide it in yml file.
+Will continue from persistent volumes PV and persistent volumes claim PVC 
+
 
