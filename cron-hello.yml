@@ -3,7 +3,7 @@
 # Updated - December 24, 2026
 # Version - 1.0.1
 
-# Project Name - Cron job in k8s - Hello
+# Project Name - Cron job in k8s - This job will run as per cron schedule.
 
 kind: CronJob
 apiVersion: batch/v1
@@ -36,8 +36,8 @@ spec:
                 uname -a; 
                 echo Hello from the Kubernetes cluster;
                 date;
-                sudo mkdir -p /backup;
-                echo Directory created Successfully...!
+                whoami;
+                echo Job completed Successfully...!;
               volumeMounts:
                 - name: data-volume 
                   mountPath:  /demo-data

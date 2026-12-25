@@ -4,6 +4,8 @@
 # Updated - December 24, 2026
 # Version - 1.0.2
 
+# This job will run once.
+
 apiVersion: batch/v1
 kind: Job
 
