@@ -31,12 +31,13 @@ spec:
               - /bin/sh 
               - -c 
               - >
-                date; 
-                date; 
-                uname -a; 
+                date;
+                uname -a;
                 echo Hello from the Kubernetes cluster;
                 date;
                 whoami;
+                mkdir -p /backup &&
+                mkdir -p /demo-data
                 echo Job completed Successfully...!;
               volumeMounts:
                 - name: data-volume 
