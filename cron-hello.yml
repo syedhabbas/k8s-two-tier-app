@@ -41,6 +41,7 @@ spec:
                 mkdir -p /demo-data && 
                 echo $?
                 echo Job completed Successfully...!;
+                echo Congratulations...!
               volumeMounts:
                 - name: data-volume 
                   mountPath:  /demo-data
