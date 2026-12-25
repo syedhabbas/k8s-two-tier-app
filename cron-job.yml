@@ -31,10 +31,6 @@ spec:
             - c 
             - >
               echo "Backup started...!";
-              cd ~
-              sudo mkdir -p ~/backup &&
-              sudo mkdir -p ~/demo-data &&
-              sudo cp -r ~/demo-data ~/backup &&
               echo "Backup is completed Successfully...!";
             volumeMounts:
               - name: data-volume 
