@@ -35,10 +35,10 @@ spec:
     required:
       nodeSelectorTerms:
         - matchExpressions:
-            - key: kubernetes.io/hostname=ip-52-71-40-198
+            - key: kubernetes.io/hostname
               operator: In
               values:
-                - worker 
+                - ip-52-71-40-198
   
 --- 
 
