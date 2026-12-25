@@ -5,13 +5,10 @@
 # Version - 1.0.1
 # https://github.com/syedhabbas/k8s-two-tier-app
 
-kind: StorageClass
 apiVersion: storage.k8s.io/v1
-
+kind: StorageClass
 metadata:
   name: local-storage
-  namespace:  kanosh
-
 provisioner: kubernetes.io/no-provisioner
 volumeBindingMode: WaitForFirstConsumer
 reclaimPolicy: Retain

@@ -59,6 +59,8 @@ We update /etc/hosts file for hostname
 # kubectl apply -f local-storage.yaml
 # kubectl exec storage-test-pod -- cat /usr/share/nginx/html/index.html
 
+check logs after joining master node 
+# sudo journalctl -u kubelet -n 50 --no-pager
 
 Important --> Rolling Update.
 
@@ -98,6 +100,31 @@ We had to recreate NodeJS image with platform specific command, In NodeJS we had
 We also mentioned mongodb URI, with cluster path as mentioned below in mongodb.yml file.
 MONGO_URI: "mongodb+srv://username:password@cluster0.ocvwaar.mongodb.net/mydb?retryWrites=true&w=majority"
 
+
+=============== Steps to follow if worker node reboots and Ip-address changed =====================
+
+1. Drain and remove the old node (on the master/control plane)
+    kubectl drain <WORKER_NODE_NAME> --ignore-daemonsets --delete-emptydir-data
+    kubectl delete node <WORKER_NODE_NAME>
+
+2. Reset the worker node (on the worker)
+    sudo kubeadm reset
+    sudo rm -rf /etc/kubernetes/kubelet.conf /etc/kubernetes/pki/ca.crt /var/lib/kubelet/* $HOME/.kube/config
+
+    note -- > If kubeadm reset hangs on container cleanup, 
+    restart your container runtime (containerd, cri-o, or docker) and re-run it
+3. 
+    sudo systemctl daemon-reload
+    sudo systemctl restart kubelet
+
+4. Generate a fresh join command (on the master) and rejoin (on the worker)
+    # On master
+        kubeadm token create --print-join-command
+
+    # On worker
+        sudo kubeadm join <MASTER_IP>:6443 --token <TOKEN> --discovery-token-ca-cert-hash sha256:<HASH>
+
+===========================================================================
 
 ===== Still working on =====
 Next we are working on username/password security., how to hide it in yml file.
