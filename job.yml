@@ -25,6 +25,3 @@ spec:
        image: busybox:latest
        command: ["sh", "-c", "echo Hello Dosto...! && sleep 20"]
     restartPolicy: Never
-
-
-    
