@@ -48,6 +48,12 @@ Update Image for nginx
 Checking the label fo k8s-master and k8s-worker nodes
 # kubectl get nodes --show-labels
 
+We update /etc/hosts file for hostname 
+# vim /etc/hosts 
+# ip-172-31-28-183  worker 
+# sudo hostnamectl set-hostname your-new-hostname
+
+
 Important --> Rolling Update.
 
 When we Update nginx image and if there is an error, some of the containers will keep working is 
