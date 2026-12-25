@@ -36,9 +36,10 @@ spec:
                 echo Hello from the Kubernetes cluster;
                 date;
                 whoami;
-                sudo mkdir -p /backup;
+                cd ~;
+                mkdir -p /backup;
                 echo $?;
-                sudo mkdir -p /demo-data;
+                mkdir -p /demo-data;
                 echo $?;
                 echo Job completed Successfully...!;
                 echo Congratulations...!
