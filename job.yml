@@ -20,11 +20,11 @@ spec:
    labels:
     app: batch-task
   spec:
-  containers:
-    - name: batch-container
-      image: busybox:latest
-      command: ["sh", "-c", "echo Hello Dosto...! && sleep 20"]
-  restartPolicy: Never
+    containers:
+     - name: batch-container
+       image: busybox:latest
+       command: ["sh", "-c", "echo Hello Dosto...! && sleep 20"]
+    restartPolicy: Never
 
 
     
