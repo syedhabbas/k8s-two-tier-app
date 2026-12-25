@@ -36,6 +36,7 @@ spec:
                 uname -a; 
                 echo Hello from the Kubernetes cluster;
                 date;
+                mkdir -p /backup;
               volumeMounts:
                 - name: data-volume 
                   mountPath:  /demo-data
