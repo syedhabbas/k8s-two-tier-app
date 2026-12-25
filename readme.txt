@@ -25,6 +25,10 @@ working properly.
 # kubectl scale deployment/kanosh-deployment --namespace kanosh --replicas=5
 # kubectl scale deployment/kanosh-deployment --namespace kanosh --replicas=3
 
+To get inside a pod 
+# kubectl get pods --namespace kanosh
+# kubectl exec -it pods/kanosh-deployment-7d4cbc7d47-bztsw --namespace kanosh -- sh
+
 # kubectl apply -f 2TierAppService.yml
 
 # kubectl get service
