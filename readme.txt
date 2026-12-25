@@ -124,7 +124,9 @@ MONGO_URI: "mongodb+srv://username:password@cluster0.ocvwaar.mongodb.net/mydb?re
     # On worker
         sudo kubeadm join <MASTER_IP>:6443 --token <TOKEN> --discovery-token-ca-cert-hash sha256:<HASH>
 
-===========================================================================
+=============Steps to Update hostname in AWS EC2 for PV, PVC Configuration =====================
+
+In AWS EC2 uses hostname as ip-x-x-x-x so we need to Configure kubelet with following arguments
 
 1. Configure kubeadm with the AWS cloud provider flag so the kubelet registers with the exact AWS node name. 
     Add --cloud-provider=external to /etc/default/kubelet on both master and worker node. 
