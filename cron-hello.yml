@@ -31,6 +31,22 @@ spec:
               - /bin/sh 
               - -c 
               - date; echo Hello from the Kubernetes cluster
-          restartPolicy: OnFailure 
+              - uname -a 
+              volumeMounts:
+                - name: data-volume 
+                  mountPath:  /demo-data
+                - name: backup-volume 
+                  mountPath:  /backup 
+          restartPolicy: OnFailure
+          volumes:
+            - name: data-volume
+              hostPath:
+                path: /demo-data
+                type: DirectoryOrCreate
+            - name: backup-volume
+              hostPath:
+                path: /backup
+                type: DirectoryOrCreate
+          
 
 
