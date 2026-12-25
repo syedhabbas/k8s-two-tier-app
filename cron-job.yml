@@ -35,15 +35,13 @@ spec:
               mkdir -p /demo-data &&  
               cp -r /demo-data /backup &&
               echo "Backup is completed Successfully...!"
-        
             volumeMounts:
               - name: data-volume 
                 mountPath:  /demo-data
               - name: backup-volume 
                 mountPath:  /backup
-        
-        restartPolicy: onFailure
-        volumes:
+            restartPolicy: onFailure
+          volumes:
           - name: data-volume
             hostPath:
               path: /demo-data
