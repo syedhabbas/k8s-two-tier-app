@@ -3,41 +3,52 @@
 # Updated - December 24, 2026
 # Version - 1.0.1
 
-# Project Name - Cron job in k8s
+# Project Name - Cron job in k8s - This job will run as per cron schedule.
 
 kind: CronJob
 apiVersion: batch/v1
 
 metadata:
-  name: cron-job 
-  namespace:  kanosh
+  name: cron-hello 
+  namespace:  kanosh 
 
 spec:
   schedule: "* * * * *"
-  jobTemplate:
+  jobTemplate:  
     spec:
       template:
         metadata:
-          name: minute-backup 
+          name: minute-hello 
           labels:
-            app:  minute-backup
-      
+            app:  minute-hello
+
         spec:
           containers:
-          - name: backup-container
-            image:  busybox
-            command:
-            - sh 
-            - c 
-            - >
-              echo "Backup started...!";
-              echo "Backup is completed Successfully...!";
-            volumeMounts:
-              - name: data-volume 
-                mountPath:  /demo-data
-              - name: backup-volume 
-                mountPath:  /backup 
-          restartPolicy: Never
+            - name: container-hello 
+              image:  busybox
+              imagePullPolicy: IfNotPresent
+              command:
+              - /bin/sh 
+              - -c 
+              - >
+                date;
+                uname -a;
+                echo Hello from the Kubernetes cluster;
+                date;
+                whoami;
+                cd ~;
+                mkdir -p /backup;
+                echo $?;
+                mkdir -p /demo-data;
+                echo $?;
+                echo Job completed Successfully...!;
+                echo Congratulations...!
+              volumeMounts:
+                - name: data-volume 
+                  mountPath:  /demo-data
+                - name: backup-volume 
+                  mountPath:  /backup 
+          restartPolicy: OnFailure
           volumes:
             - name: data-volume
               hostPath:
@@ -46,7 +57,7 @@ spec:
             - name: backup-volume
               hostPath:
                 path: /backup
-                type: DirectoryOrCreate 
-
+                type: DirectoryOrCreate
+          
 
 
