@@ -36,9 +36,9 @@ spec:
                 echo Hello from the Kubernetes cluster;
                 date;
                 whoami;
-                mkdir -p /backup &&
+                mkdir -p /backup;
                 echo $?
-                mkdir -p /demo-data && 
+                mkdir -p /demo-data;
                 echo $?
                 echo Job completed Successfully...!;
                 echo Congratulations...!
