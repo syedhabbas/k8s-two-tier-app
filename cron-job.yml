@@ -34,7 +34,7 @@ spec:
               mkdir -p /backup &&
               mkdir -p /demo-data &&  
               cp -r /demo-data /backup &&
-              echo "Backup is completed Successfully...!"
+              echo "Backup is completed Successfully...!";
             volumeMounts:
               - name: data-volume 
                 mountPath:  /demo-data
